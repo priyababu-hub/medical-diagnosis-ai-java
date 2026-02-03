@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Medical Diagnosis System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-microscope"></i>
+                <h1>Medi<span>Predict</span> AI</h1>
+            </div>
+            <p>Advanced symptom analysis and clinical prediction system</p>
+        </header>
+
+        <main>
+            <section class="prediction-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-stethoscope"></i> Symptom Selection</h2>
+                    <p>Select all symptoms that apply to you</p>
+                </div>
+                
+                <div class="symptoms-grid">
+                    <label class="symptom-item">
+                        <input type="checkbox" id="fever">
+                        <div class="symptom-box">
+                            <i class="fas fa-temperature-high"></i>
+                            <span>Fever</span>
+                            <div class="check-mark"></div>
+                        </div>
+                    </label>
+
+                    <label class="symptom-item">
+                        <input type="checkbox" id="cough">
+                        <div class="symptom-box">
+                            <i class="fas fa-head-side-cough"></i>
+                            <span>Cough</span>
+                            <div class="check-mark"></div>
+                        </div>
+                    </label>
+
+                    <label class="symptom-item">
+                        <input type="checkbox" id="headache">
+                        <div class="symptom-box">
+                            <i class="fas fa-brain"></i>
+                            <span>Headache</span>
+                            <div class="check-mark"></div>
+                        </div>
+                    </label>
+
+                    <label class="symptom-item">
+                        <input type="checkbox" id="fatigue">
+                        <div class="symptom-box">
+                            <i class="fas fa-battery-quarter"></i>
+                            <span>Fatigue</span>
+                            <div class="check-mark"></div>
+                        </div>
+                    </label>
+
+                    <label class="symptom-item">
+                        <input type="checkbox" id="vomiting">
+                        <div class="symptom-box">
+                            <i class="fas fa-stomach"></i>
+                            <span>Vomiting</span>
+                            <div class="check-mark"></div>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="actions">
+                    <button id="predictBtn" class="btn-primary">
+                        <span class="btn-text">Analyze Symptoms</span>
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button id="resetBtn" class="btn-secondary">
+                        <i class="fas fa-undo"></i>
+                        <span>Reset</span>
+                    </button>
+                </div>
+            </section>
+
+            <section id="resultsSection" class="results-card hidden">
+                <div class="card-header">
+                    <h2><i class="fas fa-file-medical-alt"></i> Diagnosis Report</h2>
+                    <p>Based on our AI analysis engine</p>
+                </div>
+
+                <div class="result-content">
+                    <div class="prediction-main">
+                        <div class="disease-info">
+                            <label>Predicted Condition</label>
+                            <h3 id="diseaseName">Loading...</h3>
+                        </div>
+                        <div class="confidence-meter">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle-bg" stroke="#1e293b" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                <circle id="confidenceCircle" class="progress-ring__circle" stroke="#3b82f6" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                            </svg>
+                            <div class="confidence-value">
+                                <span id="confidencePercent">0%</span>
+                                <small>Confidence</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="precaution-box">
+                        <div class="precaution-header">
+                            <i class="fas fa-shield-virus"></i>
+                            <span>Recommended Precautions</span>
+                        </div>
+                        <p id="precautionText">No precautions available yet.</p>
+                    </div>
+
+                    <div class="disclaimer">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Disclaimer: This is an AI prediction. Please consult a professional medical practitioner for a formal diagnosis.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 MediPredict AI. Powered by Advanced Neural Diagnostics.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
